@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 以下是社媒分享的相关meta -->
+    <meta data-content="meta-description" name="Description" content="">
+    <meta data-content="meta-keywords" name="Keywords" content="">
+    <title></title>
+    <meta data-content="meta-name" itemprop="name" content="">
+    <meta data-content="meta-image" itemprop="image" content="">
+    <!-- facebook分享图 -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" data-content="meta-og-site_name" content="">
+    <meta property="og:title" data-content="meta-og-title" content="">
+    <meta property="og:description" data-content="meta-og-description" content="">
+    <meta property="og:url" data-content="meta-og-url" content="">
+    <meta property="og:image" data-content="meta-og-image" content="">
+    <!-- twitter分享图 -->
+    <meta property="twitter:site" data-content="meta-twitter-site" content="">
+    <meta property="twitter:title" data-content="meta-twitter-title" content="">
+    <meta property="twitter:description" data-content="meta-twitter-description" content="">
+    <meta property="twitter:url" data-content="meta-twitter-url" content="">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" data-content="meta-twitter-image" content="">
+    <link rel="stylesheet" href="./ossweb-img/css/index.css">
+    <link rel="stylesheet" href="./ossweb-img/css/actcommon.css">
+    <link rel="stylesheet" href="https://common-web.intlgame.com/sdk-cdn/infinite-pass/latest/index.css">
+    <script src="https://act.playcfl.com/act/milo-next/milo.js" charset="utf-8"></script><style type="text/css">@import url('https://fonts.googleapis.com/css?family=Lato');
+
+
+.miloui-login-container {
+    width: 315px;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 6px;
+    background-color: #242628;
+    font-family: 'Lato';
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.miloui-email-login {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    margin-top: 30px;
+    padding: 0px 20px;
+}
+
+.miloui-email-login-title {
+    color: rgba(255, 255, 255, 1);
+    margin: 12px 0 8px 0;
+    font-size: 16px;
+}
+
+.miloui-email-login-info {
+    font-size: 12px;
+}
+
+.miloui-email-login-input {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.miloui-social-login {
+    width: 100%;
+    padding: 0px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.miloui-social-login-title {
+    margin-top: 20px;
+}
+
+.miloui-social-login-box {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 10px;
+    gap: 10px;
+    width: 100%;
+}
+
+.miloui-social-login-item {
+    cursor: pointer;
+    user-select: none;
+}
+
+.miloui-login-divide {
+    display: flex;
+    align-items: center;
+}
+
+.miloui-login-divide::before {
+    content: "";
+    margin-right: 17.5px;
+    display: inline-block;
+    flex: 1;
+    width: 100px;
+    min-width: 10px;
+    height: 0.5px;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.miloui-login-divide::after {
+    content: "";
+    margin-left: 17.5px;
+    display: inline-block;
+    flex: 1;
+    width: 100px;
+    min-width: 10px;
+    height: 0.5px;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.miloui-email-login-user-input, .miloui-email-login-verify-input {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.miloui-email-login-verify-input {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.miloui-email-login-verify-input .miloui-input-box {
+    width: 185px;
+}
+
+.miloui-email-login-verify-input .miloui-email-button {
+    line-height: 32px;
+    text-align: center;
+    margin-left: 10px;
+    width: 80px;
+    height: 32px;
+    background-color: rgba(112, 100, 255, 1);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.miloui-email-login-input-button {
+    line-height: 32px;
+    text-align: center;
+    margin-top: 20px;
+    width: 275px;
+    height: 32px;
+    background-color: rgba(112, 100, 255, 1);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+    cursor: pointer;
+}
+</style><style type="text/css">.miloui-input-box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0px 5px;
+    background-color: #4D465A;
+    box-sizing: border-box;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.miloui-input-box:focus-within, .miloui-input-box:hover {
+    border-color: rgba(112, 100, 255, 1);
+}
+
+.miloui-input-box input {
+    width: 230px;
+    height: 30px;
+    color: rgba(255, 255, 255, 1);
+    background-color: #4D465A;
+    border: none;
+}
+
+.miloui-input-box input:focus {
+    outline:none;
+}
+
+.miloui-input-icon-box {
+    width: 20px;
+}</style><style type="text/css">.miloui-alert {
+    position: fixed;
+    z-index: 1000000;
+    white-space: nowrap;
+    color: #fff;
+    font-size: 14px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    background: linear-gradient(to left, rgba(0, 0, 0, 0) 0%, rgba(112, 100, 255, 1) 50%, rgba(0, 0, 0, 0) 100%);
+    width: clamp(333px, 100%, 1000px);
+    top: 20px;
+}</style><style type="text/css">.loading-layer.svelte-1hfpdhe{position:fixed;top:0;left:0;width:100%;z-index:10000;display:flex;justify-content:center}.loading-content.svelte-1hfpdhe{text-align:center}.loading-icon.svelte-1hfpdhe{height:29px;width:auto;animation:svelte-1hfpdhe-rotate 1s linear infinite}@keyframes svelte-1hfpdhe-rotate{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}</style><style type="text/css">.milo-item {
+  line-height: 45px;
+  font-size: 14px;
+  padding: 3px 0;
+  width: 100%;
+}
+.milo-item select {
+  background-color: #fff;
+  background-image: none;
+  border-radius: 4px;
+  border: 1px solid #dcdfe6;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  color: #606266;
+  display: inline-block;
+  font-size: inherit;
+  height: 40px;
+  line-height: 40px;
+  outline: 0;
+  padding: 0 15px;
+  -webkit-transition: border-color 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+  transition: border-color 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+  width: 100%;
+}
+.milo-PIPInfo {
+  margin-right: 5px;
+  border: 1px solid #dcdfe6;
+  -webkit-appearance: checkbox;
+}
+#milo-error-message {
+  display: none;
+  color: #f00;
+}
+</style>
+  <script>
+  (function() {
+      if(/Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent)) {
+          window.location.href = "m.html" + location.search
+      };
+  })();
+</script></head>
+  
+<body>
+  <div class="wrap pr">
+    <video class="video1 pa" src="./ossweb-img/images/vidpc.mp4" muted="" loop="loop" x5-playsinline="" webkit-playsinline="true" playsinline="true" autoplay="autoplay"></video>
+  	<div class="head1 pr">   
+  	     <i class="pa slg"></i>
+         <img src="./ossweb-img/images/logo.png" class="logo pa" alt="">
+         <a href="javascript:TGDialogS('popr0');" class="btn_rule0 pa"></a>
+          <div class="top_btn2 pa flex">
+            <!-- <a href="https://apps.apple.com/app/apple-store/id6743618701" target="_blank" title="ios"></a> -->
+            <a href="https://play.google.com/store/apps/details?id=com.tencent.stc.cfl" onclick="upADTAG('pc_app_click')" ;="" target="_blank"></a>
+         </div>
+         <div class="head_box pa">
+              <div class="login_box">
+                <div>
+                  <a href="javascript:login();"><span data-lang="lang24">Log in</span></a> 
+                </div> 
+                <div style="display: none;">
+                  <a href="javascript:logout();"><span data-lang="lang25">Log out</span></a> 
+                  <p class="name">XXX</p>   
+                </div>                     
+            </div>
+             <!-- <a href="javascript:;" class="btn_top1"><img src="./ossweb-img/images/icon1.png" alt=""></a> -->
+            <div class="switch-wrapper pr">
+                <div class="select-wrap">
+                  <div class="selected-value btn_top1">
+                    <!-- <span class="lang-value">English</span> -->
+                     <img src="./ossweb-img/images/icon1.png" alt="">
+                  </div>
+                  <ul class="select-list">
+                    <li class="on" data-val="en">English</li>
+                    <li data-val="th">ภาษาไทย</li>
+                    <li data-val="ms">Bahasa Melayu</li>
+                    <li data-val="id">Bahasa Indonesia</li>
+                    <!-- <li data-val="tw">繁體中文</li> -->
+                  </ul>
+                </div>
+              </div>
+             <a href="javascript:TGDialogS('top_nav1');" class="btn_top1"><img src="./ossweb-img/images/icon2.png" alt=""></a>
+         </div>
+  	</div> 
+    <div class="top_nav1 pa" id="top_nav1">
+          <a href="javascript:closeDialog();" class="btn_colse pa"></a> 
+         <div class="toptxt1">
+              <a href="https://www.playcfl.com/events/cflinvite/en/index.html" target="_blank"><span data-lang="lang178">EVENTS</span></a> 
+              <a href="https://www.playcfl.com/en/news-list/index.html" target="_blank"><span data-lang="lang179">NEWS</span></a> 
+              <a href="https://www.playcfl.com/en/#gameinfo" target="_blank"><span data-lang="lang180">GAME INFO</span></a> 
+              <a href="https://www.playcfl.com/en/index.html#gallery" target="_blank"><span data-lang="lang181">GALLERY</span></a> 
+          </div>
+          <div class="toptxt2 flex">
+              <a href="https://discord.gg/PC7fcHxNBM" target="_blank"><img src="./ossweb-img/images/fx_icon1.png" alt=""></a> 
+              <a href="https://www.facebook.com/PlayCrossfireLegends/" target="_blank"><img src="./ossweb-img/images/fx_icon2.png" alt=""></a> 
+              <a href="http://www.youtube.com/@PlayCrossfireLegends" target="_blank"><img src="./ossweb-img/images/fx_icon3.png" alt=""></a> 
+              <a href="https://www.tiktok.com/@cflegendsofficial" target="_blank"><img src="./ossweb-img/images/fx_icon4.png" alt=""></a>                      
+          </div>                
+     </div>  	
+    <div class="content">
+       <div class="prt1">
+          <div class="tit1 db pr">
+             <a href="javascript:TGDialogS('popr1');" class="btn_rule pa"></a>
+          </div>
+            <div class="top_box1 flex">
+            <div class="flex">
+                          <p data-lang="lang177"></p> 
+             <a href="javascript:copyShareCode();" class="btnA btn_copy"><span data-lang="lang7">COPY</span></a>
+            </div>
+             <a href="javascript:;" class="btnA btn_copy btn_share"><span data-lang="lang8">SHARE</span></a>
+            <div class="share_box">
+                <a href="javascript:;"><img src="./ossweb-img/images/a_01.png" alt=""></a> 
+                <a href="javascript:;"><img src="./ossweb-img/images/a_02.png" alt=""></a> 
+                <!-- <a href="javascript:;"><img src="./ossweb-img/images/a_03.png" alt=""></a> 
+                <a href="javascript:;"><img src="./ossweb-img/images/a_04.png" alt=""></a> 
+                <a href="javascript:;"><img src="./ossweb-img/images/a_05.png" alt=""></a>  -->
+                <a href="javascript:;"><img src="./ossweb-img/images/a_06.png" alt=""></a> 
+             </div> 
+         </div>
+          <a href="javascript:convertCode();" class="btntxt"><span data-lang="lang9">Convert to invitation link/invitation code</span></a>
+        <ul class="list1 flex">
+          <li>
+            <p><span data-lang="lang10">Invite 1 people</span></p><img src="./ossweb-img/images/p1dj1.png" alt="">
+            <em data-lang="lang85">Diamond ×50 + Fire Coin ×10</em> <a href="javascript:;" class="btnA"><span data-lang="lang11">Claim</span></a>
+          </li>
+          <li>
+            <p><span data-lang="lang133">Invite 2 people</span></p><img src="./ossweb-img/images/p1dj2.png" alt="">
+            <em data-lang="lang86">Wide Grenade (7d) + Fire Coin ×10</em><a href="javascript:;" class="btnA"><span data-lang="lang11">Claim</span></a>
+          </li>
+          <li>
+            <p><span data-lang="lang134">Invite 3 people</span></p><img src="./ossweb-img/images/p1dj3.png" alt=""> 
+            <em data-lang="lang87">Diamond ×500 + Fire Coin ×10</em><a href="javascript:;" class="btnA"><span data-lang="lang11">Claim</span></a>
+          </li>
+          <li class="last"><i class="v-icon2 pa"></i>
+            <p><span data-lang="lang135">Invite 5 people</span></p><img src="./ossweb-img/images/p1dj4.png" alt=""> 
+            <em data-lang="lang88">AK47-Beast-Alpha + Fire Coin ×10</em><a href="javascript:;" class="btnA"><span data-lang="lang11">Claim</span></a>
+          </li>
+        </ul>
+       </div>
+       <div class="prt2">
+          <div class="tit2 db pr"> <a href="javascript:TGDialogS('popr2');" class="btn_rule pa"></a> </div>
+          <p class="p2jf"><img src="./ossweb-img/images/icon3.png" alt=""> &nbsp;：<span>xxx</span></p>
+          <div class="p1box1 pr">
+              <div class="p1txt1 flex"><p data-lang="lang14">Yellow Diamond Prize Pool</p></div>
+            <ul class="p1list1">
+                <li>
+                  <div class="numc">(0/1)</div>
+                  <div class="jf">80<i></i></div> <img src="./ossweb-img/images/p2dj1.png" alt="">
+                  <p data-lang="lang89">AK47-Gilt</p><a href="javascript:;" class="btnA"><span data-lang="lang11">Claim</span></a>
+                </li>
+                <li>
+                  <div class="numc">(0/1)</div>
+                  <div class="jf">80<i></i></div> <img src="./ossweb-img/images/p2dj2.png" alt="">
+                  <p data-lang="lang90">M4A1-Gilt</p><a href="javascript:;" class="btnA"><span data-lang="lang11">Claim</span></a>
+                </li>
+                <li>
+                  <div class="numc">(0/1)</div>
+                  <div class="jf">80<i></i></div> <img src="./ossweb-img/images/p2dj3.png" alt="">
+                  <p data-lang="lang91">AWM-Gilt</p><a href="javascript:;" class="btnA"><span data-lang="lang11">Claim</span></a>
+                </li>
+                <li class="xtxt"><i class="v-icon2 pa"></i><div class="numc">(0/3)</div>
+                  <div class="jf">15<i></i></div> <img src="./ossweb-img/images/p2dj4.png" alt="">
+                  <p data-lang="lang125">Grenade-Predator (7d) + Smoke-Predator (7d) + Flashbang-Predator (7d)
+                  </p>
+                  <a href="javascript:;" class="btnA"><span data-lang="lang11">Claim</span></a>
+                </li>
+                <li class="xtxt"><i class="v-icon2 pa"></i><div class="numc">(0/3)</div>
+                  <div class="jf">15<i></i></div> <img src="./ossweb-img/images/p2dj5.png" alt="">
+                  <p data-lang="lang126">Grenate-Born Beast (7d) + Flashbang-Born Beast (7d) + Smoke-Predator (7d)</p><a href="javascript:;" class="btnA"><span data-lang="lang11">Claim</span></a>
+                </li>
+                <li class="xtxt"><i class="v-icon2 pa"></i><div class="numc">(0/3)</div>
+                  <div class="jf">25<i></i></div> <img src="./ossweb-img/images/p2dj6.png" alt="">
+                  <p data-lang="lang127">QBZ03-Jewelry (7d)+ QSZ92-Jewelry (7d)+ Nunchucks-Jewelry (7d) </p><a href="javascript:;" class="btnA"><span data-lang="lang11">Claim</span></a>
+                </li>
+                <li><div class="numc">(0/500)</div>
+                  <div class="jf">10<i></i></div> <img src="./ossweb-img/images/p2dj7.png" alt="">
+                  <p><span data-lang="lang102">Diamond</span> ×200</p><a href="javascript:;" class="btnA"><span data-lang="lang11">Claim</span></a>
+                </li>
+                <li><div class="numc">(0/500)</div>
+                  <div class="jf">5<i></i></div> <img src="./ossweb-img/images/p2dj8.png" alt="">
+                  <p><span data-lang="lang102">Diamond</span>×100</p><a href="javascript:;" class="btnA"><span data-lang="lang11">Claim</span></a>
+                </li>               
+            </ul>
+          </div>
+         <div class="p1box2 pr">
+              <div class="p1txt1 flex"><p data-lang="lang15">Black Diamond Prize Pool</p></div>
+              <div class="lock_box pa">
+                <img src="./ossweb-img/images/lock.png" alt="">
+                <a href="javascript:;" class="btnA"><span data-lang="lang172">Answer questions</span></a>
+                <p data-lang="lang165">Answer questions or invite 20 players to unlock the Black Diamond Prize Pool!</p>
+              </div>
+              <ul class="p1list1 p1list2">
+                <li><div class="numc">(0/1)</div>
+                  <div class="jf">500<i></i></div><img src="./ossweb-img/images/p2dj9.png" alt="">
+                  <p><span data-lang="lang102">Diamond</span>×10000</p> <a href="javascript:;" class="btnA"><span data-lang="lang11">Claim</span></a>
+                </li>
+                <li><i class="v-icon2 pa"></i><div class="numc">(0/1)</div>
+                  <div class="jf">800<i></i></div><img src="./ossweb-img/images/p2dj10.png" alt="">
+                  <p data-lang="lang92">QBZ03-Jewelry</p><a href="javascript:;" class="btnA"><span data-lang="lang11">Claim</span></a>
+                </li>
+                <li><i class="v-icon2 pa"></i><div class="numc">(0/1)</div>
+                  <div class="jf">600<i></i></div><img src="./ossweb-img/images/p2dj11.png" alt="">
+                  <p data-lang="lang93">QSZ92-Jewelry</p><a href="javascript:;" class="btnA"><span data-lang="lang11">Claim</span></a>
+                </li>
+                <li><i class="v-icon2 pa"></i><div class="numc">(0/1)</div>
+                  <div class="jf">600<i></i></div><img src="./ossweb-img/images/p2dj12.png" alt="">
+                  <p data-lang="lang94">Nunchucks-Jewelry</p><a href="javascript:;" class="btnA"><span data-lang="lang11">Claim</span></a>
+                </li>
+              </ul>
+         </div> 
+       </div>
+        <div class="prt3">
+           <h2 class="tit3 db"> <a href="javascript:TGDialogS('popr3');" class="btn_rule pa"></a></h2>
+           <a href="javascript:TGDialogS('popr4');" class="btnA btn_btn4"><span data-lang="lang186">Anti-Cheating and Reward Rules Announcement</span> </a>
+            <div class="flex task2 pr">
+             <p class="p2txt1" data-lang="lang21">Leaderboard</p>
+              <div class="p2box1 pr">
+                <table class="tab1">
+                  <thead>
+                    <tr>
+                      <th data-lang="lang64">Ranking</th>
+                      <th data-lang="lang67">Name</th>
+                      <th data-lang="lang65">Number of players participating in the event</th>
+                      <th data-lang="lang66">Number of times a flame was passed </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="highlight"> <td>-</td> <td>-</td> <td>0</td> <td>0</td> </tr>
+                  </tbody>
+                </table>
+                <div class="tab_out">
+                  <table class="tab2">
+                  <tbody>              
+                    <tr> <td>1</td> <td>我是昵称我是昵称</td> <td>0000</td> <td>0000</td> </tr>
+                  </tbody>
+                </table>
+                </div>
+              </div>
+              <ul class="jl_list1 pr flex">
+                 <li><p data-lang="lang18">2nd<br>Place Reward</p><div>＄ 1199</div><em data-lang="lang99">iPhone 17 Promax </em><img src="./ossweb-img/images/p3dj1.png" alt=""></li>
+                 <li><p data-lang="lang17">1st<br>Place Reward</p><div>＄ 3247</div><em data-lang="lang98">Apple 3-Piece Set (Mac/iPhone/iPad) </em><img src="./ossweb-img/images/p3dj2.png" alt=""></li>
+                 <li><p data-lang="lang19">3nd<br>Place Reward</p><div>＄ 1199</div><em data-lang="lang99">iPhone 17 Promax </em><img src="./ossweb-img/images/p3dj3.png" alt=""></li>
+                 <li><p data-lang="lang136">Number<br>4-10 Reward</p><div>＄ 449</div><em data-lang="lang100">iPad</em><img src="./ossweb-img/images/p3dj4.png" alt=""></li>
+
+                 <li><p data-lang="lang137">Number<br>11-50 Reward</p><em><span data-lang="lang101">CF CION</span>×<span data-lang="lang183">20000</span> </em><img src="./ossweb-img/images/p3dj5.png" alt=""></li>
+                 <li><p data-lang="lang138">Number<br>51-100  Reward</p><em><span data-lang="lang101">CF CION</span>×<span data-lang="lang182">10000</span></em><img src="./ossweb-img/images/p3dj6.png" alt=""></li>
+                 <li><p data-lang="lang139">Number<br>101-2000 Reward</p><em><span data-lang="lang102">Diamond</span>×<span data-lang="lang184">2000</span></em><img src="./ossweb-img/images/p3dj7.png" alt=""></li>
+                 <li><p data-lang="lang140">Number<br>2001-5000 Reward</p><em><span data-lang="lang102">Diamond</span>×500</em><img src="./ossweb-img/images/p3dj8.png" alt=""></li>
+              </ul>
+           </div>
+       </div>
+
+    </div>
+    <!-- 弹窗 需要引入 pop.html -->
+    <div id="pop_box1"></div>
+</div>
+
+<script src="https://act.playcfl.com/act/milo-next/jquery-1.11.3.min.js"></script>
+<script src="https://common-web.intlgame.com/sdk-cdn/infinite-pass/latest/index.umd.js"></script></body></html>

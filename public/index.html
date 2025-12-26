@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🔥 Invite Automation Panel</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      margin: 0;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      color: #38bdf8;
+      margin-bottom: 1rem;
+    }
+    .container {
+      max-width: 640px;
+      width: 100%;
+      background: #1e293b;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+    label, input, button {
+      display: block;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+    input {
+      padding: 0.6rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+    }
+    button {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 0.75rem;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #0ea5e9;
+    }
+    .log {
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 1rem;
+      border-radius: 6px;
+      max-height: 300px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+    .log .success { color: #4ade80; }
+    .log .fail { color: #f87171; }
+    .log .info { color: #93c5fd; }
+    #coins {
+      margin-top: 1rem;
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: #facc15;
+    }
+    .button-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔥 Invite Automation Panel</h1>
+  <div class="container">
+    <label for="code">Invite Code</label>
+    <input type="text" id="code" placeholder="Enter code (default: eyikfn)" />
+
+    <div class="button-row">
+      <button onclick="runFarm()">🚀 Run 1x</button>
+      <button onclick="runBatch(3)">⚡ Run 3x</button>
+      <button onclick="runBatch(5)">🔥 Run 5x</button>
+      <button onclick="clearLog()">🧹 Clear Log</button>
+    </div>
+
+    <div id="coins">🔥 Flame Coins: 0</div>
+    <div class="log" id="log">Ready to run automation...</div>
+  </div>
+
+  <script>
+    let totalCoins = 0;
+
+    function log(msg, type = 'info') {
+      const logBox = document.getElementById('log');
+      const time = new Date().toLocaleTimeString();
+      const line = document.createElement('div');
+      line.className = type;
+      line.textContent = `${time} — ${msg}`;
+      logBox.appendChild(line);
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function updateCoinsDisplay() {
+      document.getElementById('coins').textContent = `🔥 Flame Coins: ${totalCoins}`;
+    }
+
+    async function runFarm() {
+      const code = document.getElementById('code').value || 'eyikfn';
+      log(`Starting single run with code: ${code}`, 'info');
+      const res = await fetch('/farm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code })
+      });
+      const data = await res.json();
+      const status = data.success ? '✅ Success' : '❌ Failed';
+      const type = data.success ? 'success' : 'fail';
+      log(`Run ${data.runId}: ${status} — ${data.email} (+${data.coinsEarned}🔥)`, type);
+      totalCoins = data.totalCoins;
+      updateCoinsDisplay();
+    }
+
+    async function runBatch(count) {
+      const code = document.getElementById('code').value || 'eyikfn';
+      log(`Starting batch run (${count}x) with code: ${code}`, 'info');
+      const res = await fetch('/farm-batch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, count })
+      });
+      const data = await res.json();
+      data.results.forEach(r => {
+        const status = r.success ? '✅ Success' : '❌ Failed';
+        const type = r.success ? 'success' : 'fail';
+        log(`Run ${r.runId}: ${status} — ${r.email} (+${r.coinsEarned}🔥)`, type);
+      });
+      const last = data.results.at(-1);
+      if (last && typeof last.totalCoins === 'number') {
+        totalCoins = last.totalCoins;
+        updateCoinsDisplay();
+      }
+    }
+
+    function clearLog() {
+      const logBox = document.getElementById('log');
+      logBox.textContent = '';
+      log('Ready to run automation...', 'info');
+    }
+  </script>
+</body>
+</html>
